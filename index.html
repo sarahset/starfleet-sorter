@@ -9,6 +9,9 @@
       --bg: #f8f9fa;
       --card-bg: #ffffff;
       --text: #212529;
+      --muted: #6c757d;
+      --border: #dee2e6;
+      --accent: #0d6efd;
       --tos: #ffc107;
       --tng: #dc3545;
       --ds9: #6f42c1;
@@ -17,7 +20,11 @@
       --correct: #198754;
       --wrong: #fd7e14;
     }
-    
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       font-family: system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
@@ -36,11 +43,10 @@
       border-radius: 16px;
       padding: 20px;
       box-shadow: 0 8px 24px rgba(0,0,0,0.08);
-      box-sizing: border-box;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
-    h1, h2, h3 {
+    h1, h2 {
       text-align: center;
       margin-top: 0;
     }
@@ -52,11 +58,82 @@
       display: block;
     }
 
+    .intro-text {
+      font-size: 1rem;
+      line-height: 1.5;
+      text-align: center;
+      color: #495057;
+      margin-bottom: 20px;
+    }
+
+    .setup-section {
+      margin-bottom: 20px;
+    }
+
+    .setup-label {
+      display: block;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .option-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .rounds-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .option-btn {
+      min-height: 48px;
+      margin: 0;
+      padding: 8px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background-color: #f8f9fa;
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .option-btn.selected {
+      background-color: #212529;
+      color: #ffffff;
+      border-color: #212529;
+    }
+
+    .name-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .name-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      font-size: 1rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+    }
+
+    .name-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
     button {
       display: block;
       width: 100%;
-      min-height: 56px; /* Great for tapping */
-      margin: 12px 0;
+      min-height: 54px;
+      margin: 10px 0;
       padding: 10px 16px;
       border-radius: 12px;
       border: none;
@@ -66,91 +143,143 @@
       color: white;
       transition: transform 0.1s, opacity 0.2s;
     }
+
     button:active:not(:disabled) {
-      transform: scale(0.96);
+      transform: scale(0.97);
     }
+
     button:disabled {
       opacity: 0.7;
       cursor: not-allowed;
     }
 
-    .btn-start, .btn-play-again { background-color: var(--correct); font-size: 1.25rem; }
-    .btn-tos { background-color: var(--tos); color: black; }
+    .btn-start, .btn-play-again {
+      background-color: var(--correct);
+      font-size: 1.2rem;
+      margin-top: 16px;
+    }
+
+    .btn-secondary {
+      background-color: #6c757d;
+      font-size: 1rem;
+    }
+
+    .btn-tos { background-color: var(--tos); color: #000000; }
     .btn-tng { background-color: var(--tng); }
     .btn-ds9 { background-color: var(--ds9); }
     .btn-voy { background-color: var(--voy); }
     .btn-ent { background-color: var(--ent); }
 
-    .scoreboard {
+    .progress-container {
+      margin-bottom: 14px;
+    }
+
+    .progress-header {
       display: flex;
       justify-content: space-between;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: #e9ecef;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--correct);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .scoreboard {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
       background: #e9ecef;
       padding: 8px;
-      border-radius: 8px;
-      margin-bottom: 24px;
+      border-radius: 10px;
+      margin-bottom: 18px;
       font-size: 0.9rem;
-      font-weight: bold;
+      font-weight: 700;
     }
+
     .score-badge {
-      padding: 4px 8px;
-      border-radius: 4px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: #ffffff;
+      max-width: 150px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .active-player {
-      background-color: #000;
-      color: #fff;
+
+    .score-badge.active-player {
+      background-color: #212529;
+      color: #ffffff;
     }
 
     .turn-indicator {
       text-align: center;
       font-size: 1.2rem;
-      color: #6c757d;
-      margin-bottom: 8px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
     }
 
     .character-card {
       background: #f1f3f5;
-      border: 3px solid #dee2e6;
+      border: 3px solid var(--border);
       border-radius: 16px;
-      padding: 40px 20px;
+      padding: 32px 16px;
       text-align: center;
-      font-size: 1.75rem;
-      font-weight: bold;
-      margin-bottom: 24px;
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 16px;
     }
 
     #feedback {
       text-align: center;
-      font-size: 1.2rem;
-      font-weight: bold;
-      min-height: 32px;
-      margin-bottom: 16px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      min-height: 30px;
+      margin-bottom: 10px;
     }
 
     .correct-text { color: var(--correct); animation: pop 0.4s ease-out; }
     .wrong-text { color: var(--wrong); animation: shake 0.4s ease-out; }
 
     .final-scores {
-      font-size: 1.2rem;
-      line-height: 2;
+      font-size: 1.15rem;
       margin: 20px 0;
       padding: 0;
       list-style: none;
     }
+
     .final-scores li {
       background: #f8f9fa;
       margin-bottom: 8px;
-      padding: 12px;
-      border-radius: 8px;
+      padding: 12px 16px;
+      border-radius: 10px;
       display: flex;
       justify-content: space-between;
-      font-weight: bold;
+      font-weight: 700;
     }
 
     @keyframes pop {
       0% { transform: scale(1); }
-      50% { transform: scale(1.15); }
+      50% { transform: scale(1.12); }
       100% { transform: scale(1); }
     }
+
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-8px); }
@@ -161,37 +290,74 @@
 <body>
 
   <div id="app">
-    <!-- START SCREEN -->
+    <!-- START / SETUP SCREEN -->
     <div id="start-screen" class="screen active">
       <h1>🖖 Starfleet Sorter</h1>
-      <p style="font-size: 1.1rem; line-height: 1.5; text-align: center;">
-        5 players share this screen and take turns. Sort the character into their correct Star Trek series. 
-        <br><br>
-        Guess correctly on your <strong>first try</strong> to score a point. 3 rounds total!
+      <p class="intro-text">
+        Sort each Star Trek character into their TV series. Guess right on your <strong>first try</strong> to score a point!
       </p>
-      <button class="btn-start" onclick="startGame()">Start Game 🚀</button>
+
+      <div class="setup-section">
+        <span class="setup-label">1. Number of players</span>
+        <div class="option-row" id="player-count-buttons">
+          <button type="button" class="option-btn" onclick="selectPlayerCount(1)">1</button>
+          <button type="button" class="option-btn" onclick="selectPlayerCount(2)">2</button>
+          <button type="button" class="option-btn" onclick="selectPlayerCount(3)">3</button>
+          <button type="button" class="option-btn selected" onclick="selectPlayerCount(4)">4</button>
+          <button type="button" class="option-btn" onclick="selectPlayerCount(5)">5</button>
+        </div>
+      </div>
+
+      <div class="setup-section">
+        <span class="setup-label">2. Player names</span>
+        <div class="name-inputs" id="name-inputs-container">
+          <!-- Generated by JS -->
+        </div>
+      </div>
+
+      <div class="setup-section">
+        <span class="setup-label">3. Number of rounds</span>
+        <div class="rounds-grid" id="round-count-buttons">
+          <button type="button" class="option-btn selected" onclick="selectRoundCount(3)">3</button>
+          <button type="button" class="option-btn" onclick="selectRoundCount(4)">4</button>
+          <button type="button" class="option-btn" onclick="selectRoundCount(5)">5</button>
+          <button type="button" class="option-btn" onclick="selectRoundCount(6)">6</button>
+          <button type="button" class="option-btn" onclick="selectRoundCount(7)">7</button>
+          <button type="button" class="option-btn" onclick="selectRoundCount(8)">8</button>
+          <button type="button" class="option-btn" onclick="selectRoundCount(9)">9</button>
+          <button type="button" class="option-btn" onclick="selectRoundCount(10)">10</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-start" onclick="startGame()">Start Game 🚀</button>
     </div>
 
     <!-- GAME SCREEN -->
     <div id="game-screen" class="screen">
-      <div class="scoreboard" id="scoreboard">
-        <!-- Generated by JS -->
+      <div class="progress-container">
+        <div class="progress-header">
+          <span id="round-progress-text">Round 1 of 3</span>
+          <span id="turn-progress-text">Card 1 / 12</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
       </div>
-      
-      <div class="turn-indicator" id="turn-indicator">Round 1 - Player 1's Turn</div>
-      
-      <div class="character-card" id="character-name">
-        <!-- Character Name Goes Here -->
-      </div>
+
+      <div class="scoreboard" id="scoreboard"></div>
+
+      <div class="turn-indicator" id="turn-indicator"></div>
+
+      <div class="character-card" id="character-name"></div>
 
       <div id="feedback"></div>
 
       <div id="series-buttons">
-        <button class="btn-tos" onclick="checkAnswer('TOS')">The Original Series</button>
-        <button class="btn-tng" onclick="checkAnswer('TNG')">The Next Generation</button>
-        <button class="btn-ds9" onclick="checkAnswer('DS9')">Deep Space Nine</button>
-        <button class="btn-voy" onclick="checkAnswer('VOY')">Voyager</button>
-        <button class="btn-ent" onclick="checkAnswer('ENT')">Enterprise</button>
+        <button type="button" class="btn-tos" onclick="checkAnswer('TOS')">The Original Series</button>
+        <button type="button" class="btn-tng" onclick="checkAnswer('TNG')">The Next Generation</button>
+        <button type="button" class="btn-ds9" onclick="checkAnswer('DS9')">Deep Space Nine</button>
+        <button type="button" class="btn-voy" onclick="checkAnswer('VOY')">Voyager</button>
+        <button type="button" class="btn-ent" onclick="checkAnswer('ENT')">Enterprise</button>
       </div>
     </div>
 
@@ -199,146 +365,249 @@
     <div id="end-screen" class="screen">
       <h1>Game Over! 🌟</h1>
       <h2 id="winner-announcement"></h2>
-      <ul class="final-scores" id="final-scores-list">
-        <!-- Generated by JS -->
-      </ul>
-      <button class="btn-play-again" onclick="startGame()">Play Again 🔄</button>
+      <ul class="final-scores" id="final-scores-list"></ul>
+      <button type="button" class="btn-play-again" onclick="startGame()">Play Again 🔄</button>
+      <button type="button" class="btn-secondary" onclick="showSetup()">Change Players or Rounds ⚙️</button>
     </div>
   </div>
 
   <script>
     const characterDatabase = [
+      // The Original Series (10)
       { name: 'James T. Kirk', series: 'TOS' },
       { name: 'Spock', series: 'TOS' },
-      { name: 'Leonard McCoy', series: 'TOS' },
+      { name: 'Leonard "Bones" McCoy', series: 'TOS' },
       { name: 'Nyota Uhura', series: 'TOS' },
       { name: 'Hikaru Sulu', series: 'TOS' },
+      { name: 'Montgomery "Scotty" Scott', series: 'TOS' },
+      { name: 'Pavel Chekov', series: 'TOS' },
+      { name: 'Christine Chapel', series: 'TOS' },
+      { name: 'Janice Rand', series: 'TOS' },
+      { name: 'Harry Mudd', series: 'TOS' },
+
+      // The Next Generation (10)
       { name: 'Jean-Luc Picard', series: 'TNG' },
       { name: 'Data', series: 'TNG' },
       { name: 'William Riker', series: 'TNG' },
-      { name: 'Worf', series: 'TNG' },
       { name: 'Geordi La Forge', series: 'TNG' },
+      { name: 'Beverly Crusher', series: 'TNG' },
+      { name: 'Deanna Troi', series: 'TNG' },
+      { name: 'Wesley Crusher', series: 'TNG' },
+      { name: 'Tasha Yar', series: 'TNG' },
+      { name: 'Guinan', series: 'TNG' },
+      { name: 'Katherine Pulaski', series: 'TNG' },
+
+      // Deep Space Nine (10)
       { name: 'Benjamin Sisko', series: 'DS9' },
       { name: 'Kira Nerys', series: 'DS9' },
       { name: 'Odo', series: 'DS9' },
       { name: 'Quark', series: 'DS9' },
       { name: 'Jadzia Dax', series: 'DS9' },
+      { name: 'Julian Bashir', series: 'DS9' },
+      { name: 'Jake Sisko', series: 'DS9' },
+      { name: 'Elim Garak', series: 'DS9' },
+      { name: 'Nog', series: 'DS9' },
+      { name: 'Gul Dukat', series: 'DS9' },
+
+      // Voyager (10)
       { name: 'Kathryn Janeway', series: 'VOY' },
       { name: 'Seven of Nine', series: 'VOY' },
       { name: 'The Doctor', series: 'VOY' },
       { name: 'Tuvok', series: 'VOY' },
       { name: 'Tom Paris', series: 'VOY' },
+      { name: 'Chakotay', series: 'VOY' },
+      { name: 'B\'Elanna Torres', series: 'VOY' },
+      { name: 'Harry Kim', series: 'VOY' },
+      { name: 'Neelix', series: 'VOY' },
+      { name: 'Kes', series: 'VOY' },
+
+      // Enterprise (10)
       { name: 'Jonathan Archer', series: 'ENT' },
       { name: 'T\'Pol', series: 'ENT' },
       { name: 'Charles "Trip" Tucker', series: 'ENT' },
       { name: 'Malcolm Reed', series: 'ENT' },
-      { name: 'Hoshi Sato', series: 'ENT' }
+      { name: 'Hoshi Sato', series: 'ENT' },
+      { name: 'Travis Mayweather', series: 'ENT' },
+      { name: 'Dr. Phlox', series: 'ENT' },
+      { name: 'Thy\'lek Shran', series: 'ENT' },
+      { name: 'Porthos', series: 'ENT' },
+      { name: 'Ambassador Soval', series: 'ENT' }
     ];
 
-    const TOTAL_PLAYERS = 5;
-    const TOTAL_ROUNDS = 3;
-    const TOTAL_TURNS = TOTAL_PLAYERS * TOTAL_ROUNDS;
-
+    let numPlayers = 4;
+    let numRounds = 3;
+    let savedDraftNames = ['', '', '', '', ''];
+    let playerNames = [];
     let scores = [];
     let currentTurnIndex = 0;
+    let totalTurns = 12;
     let gameDeck = [];
     let firstTry = true;
     let buttonsLocked = false;
 
     function showScreen(screenId) {
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.screen').forEach(function (s) {
+        s.classList.remove('active');
+      });
       document.getElementById(screenId).classList.add('active');
     }
 
+    function showSetup() {
+      showScreen('start-screen');
+    }
+
+    function selectPlayerCount(count) {
+      saveCurrentDraftNames();
+      numPlayers = count;
+      const buttons = document.querySelectorAll('#player-count-buttons .option-btn');
+      buttons.forEach(function (btn, idx) {
+        btn.classList.toggle('selected', idx + 1 === count);
+      });
+      renderNameInputs();
+    }
+
+    function selectRoundCount(rounds) {
+      numRounds = rounds;
+      const buttons = document.querySelectorAll('#round-count-buttons .option-btn');
+      buttons.forEach(function (btn) {
+        btn.classList.toggle('selected', Number(btn.textContent) === rounds);
+      });
+    }
+
+    function saveCurrentDraftNames() {
+      const inputs = document.querySelectorAll('#name-inputs-container .name-input');
+      inputs.forEach(function (input, idx) {
+        savedDraftNames[idx] = input.value;
+      });
+    }
+
+    function renderNameInputs() {
+      const container = document.getElementById('name-inputs-container');
+      container.innerHTML = '';
+      for (let i = 0; i < numPlayers; i++) {
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'name-input';
+        input.maxLength = 18;
+        input.placeholder = 'Player ' + (i + 1) + ' name (optional)';
+        input.value = savedDraftNames[i] || '';
+        container.appendChild(input);
+      }
+    }
+
     function shuffle(array) {
-      let currentIndex = array.length, randomIndex;
+      let currentIndex = array.length;
       while (currentIndex !== 0) {
-        randomIndex = Math.floor(Math.random() * currentIndex);
+        const randomIndex = Math.floor(Math.random() * currentIndex);
         currentIndex--;
-        [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+        const temp = array[currentIndex];
+        array[currentIndex] = array[randomIndex];
+        array[randomIndex] = temp;
       }
       return array;
     }
 
     function startGame() {
-      // Reset state
-      scores = [0, 0, 0, 0, 0];
+      saveCurrentDraftNames();
+
+      playerNames = [];
+      scores = [];
+      for (let i = 0; i < numPlayers; i++) {
+        const trimmed = (savedDraftNames[i] || '').trim();
+        playerNames.push(trimmed || ('Player ' + (i + 1)));
+        scores.push(0);
+      }
+
+      totalTurns = numPlayers * numRounds;
       currentTurnIndex = 0;
       buttonsLocked = false;
-      
-      // Shuffle and pick 15 characters
-      let shuffled = shuffle([...characterDatabase]);
-      gameDeck = shuffled.slice(0, TOTAL_TURNS);
 
-      updateScoreboard();
+      gameDeck = [];
+      while (gameDeck.length < totalTurns) {
+        gameDeck = gameDeck.concat(shuffle([...characterDatabase]));
+      }
+      gameDeck = gameDeck.slice(0, totalTurns);
+
       loadTurn();
       showScreen('game-screen');
     }
 
     function loadTurn() {
-      if (currentTurnIndex >= TOTAL_TURNS) {
+      if (currentTurnIndex >= totalTurns) {
         endGame();
         return;
       }
 
       firstTry = true;
       buttonsLocked = false;
-      
-      const currentPlayer = (currentTurnIndex % TOTAL_PLAYERS) + 1;
-      const currentRound = Math.floor(currentTurnIndex / TOTAL_PLAYERS) + 1;
-      
-      document.getElementById('turn-indicator').innerText = `Round ${currentRound} — Player ${currentPlayer}'s Turn!`;
-      document.getElementById('character-name').innerText = gameDeck[currentTurnIndex].name;
-      document.getElementById('feedback').className = '';
-      document.getElementById('feedback').innerText = '';
-      
+
+      const currentPlayerIdx = currentTurnIndex % numPlayers;
+      const currentRound = Math.floor(currentTurnIndex / numPlayers) + 1;
+      const progressPercent = ((currentTurnIndex + 1) / totalTurns) * 100;
+
+      document.getElementById('round-progress-text').textContent =
+        'Round ' + currentRound + ' of ' + numRounds;
+      document.getElementById('turn-progress-text').textContent =
+        'Card ' + (currentTurnIndex + 1) + ' / ' + totalTurns;
+      document.getElementById('progress-fill').style.width = progressPercent + '%';
+
+      if (numPlayers === 1) {
+        document.getElementById('turn-indicator').textContent = playerNames[0] + ' — Pick a Series!';
+      } else {
+        document.getElementById('turn-indicator').textContent = playerNames[currentPlayerIdx] + '\'s Turn!';
+      }
+
+      document.getElementById('character-name').textContent = gameDeck[currentTurnIndex].name;
+      const feedbackDiv = document.getElementById('feedback');
+      feedbackDiv.className = '';
+      feedbackDiv.textContent = '';
+
       updateScoreboard();
     }
 
     function checkAnswer(selectedSeries) {
       if (buttonsLocked) return;
-      
+
       const currentCharacter = gameDeck[currentTurnIndex];
       const feedbackDiv = document.getElementById('feedback');
-      const currentPlayerIndex = currentTurnIndex % TOTAL_PLAYERS;
+      const currentPlayerIndex = currentTurnIndex % numPlayers;
 
-      // Force animation restart
       feedbackDiv.className = '';
-      void feedbackDiv.offsetWidth; 
+      void feedbackDiv.offsetWidth;
 
       if (selectedSeries === currentCharacter.series) {
         buttonsLocked = true;
-        feedbackDiv.innerText = 'Correct! ✨';
+        feedbackDiv.textContent = 'Correct! ✨';
         feedbackDiv.className = 'correct-text';
-        
+
         if (firstTry) {
           scores[currentPlayerIndex]++;
           updateScoreboard();
         }
 
-        setTimeout(() => {
+        setTimeout(function () {
           currentTurnIndex++;
           loadTurn();
-        }, 1200);
+        }, 1100);
       } else {
         firstTry = false;
-        feedbackDiv.innerText = 'Not quite, try again! 💫';
+        feedbackDiv.textContent = 'Not quite, try again! 💫';
         feedbackDiv.className = 'wrong-text';
       }
     }
 
     function updateScoreboard() {
-      const currentPlayerIndex = currentTurnIndex % TOTAL_PLAYERS;
+      const currentPlayerIndex = currentTurnIndex % numPlayers;
       const scoreboard = document.getElementById('scoreboard');
       scoreboard.innerHTML = '';
-      
-      for (let i = 0; i < TOTAL_PLAYERS; i++) {
+
+      for (let i = 0; i < numPlayers; i++) {
         const badge = document.createElement('div');
         badge.className = 'score-badge';
         if (i === currentPlayerIndex) {
           badge.classList.add('active-player');
         }
-        badge.innerText = `P${i + 1}: ${scores[i]}`;
+        badge.textContent = playerNames[i] + ': ' + scores[i];
         scoreboard.appendChild(badge);
       }
     }
@@ -346,27 +615,41 @@
     function endGame() {
       const finalScoresList = document.getElementById('final-scores-list');
       finalScoresList.innerHTML = '';
-      
-      let maxScore = -1;
-      scores.forEach(s => { if (s > maxScore) maxScore = s; });
 
-      let winners = [];
-      scores.forEach((score, index) => {
-        if (score === maxScore) winners.push(`Player ${index + 1}`);
+      let maxScore = -1;
+      scores.forEach(function (s) {
+        if (s > maxScore) maxScore = s;
+      });
+
+      const winners = [];
+      scores.forEach(function (score, index) {
+        if (score === maxScore) winners.push(playerNames[index]);
+
         const li = document.createElement('li');
-        li.innerHTML = `<span>Player ${index + 1}</span> <span>${score} pts</span>`;
+        const nameSpan = document.createElement('span');
+        nameSpan.textContent = playerNames[index];
+        const scoreSpan = document.createElement('span');
+        scoreSpan.textContent = score + ' / ' + numRounds + ' pts';
+
+        li.appendChild(nameSpan);
+        li.appendChild(scoreSpan);
         finalScoresList.appendChild(li);
       });
 
       const winnerAnnounce = document.getElementById('winner-announcement');
-      if (winners.length === 1) {
-        winnerAnnounce.innerText = `${winners[0]} wins! 🏆`;
+      if (numPlayers === 1) {
+        winnerAnnounce.textContent = playerNames[0] + ' scored ' + scores[0] + ' out of ' + numRounds + '! 🏆';
+      } else if (winners.length === 1) {
+        winnerAnnounce.textContent = winners[0] + ' wins! 🏆';
       } else {
-        winnerAnnounce.innerText = `It's a tie: ${winners.join(', ')}! 🏆`;
+        winnerAnnounce.textContent = 'It\'s a tie: ' + winners.join(', ') + '! 🏆';
       }
 
       showScreen('end-screen');
     }
+
+    // Initialize player inputs on page load
+    renderNameInputs();
   </script>
 </body>
 </html>
