@@ -6,7 +6,7 @@ A turn-based party game where five friends sort Star Trek characters into their 
 
 ## Play it
 
-https://sarahseti.github.io/starfleet-sorter/
+https://sarahset.github.io/starfleet-sorter/
 
 You need one phone or computer to share among 5 players.
 
